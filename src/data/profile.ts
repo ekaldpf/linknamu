@@ -15,7 +15,7 @@ export type LinkItem = {
 // TODO: 아래는 모두 보여주기용 더미 값입니다. 실제 내용으로 교체하세요.
 export const profile: Profile = {
   name: "김개발",
-  bio: "풀스택 개발자| 요즘에는 AI 개발에 관심이 많아요",
+  bio: "요즘에는 AI 개발에 관심이 많아요",
   image: "https://placehold.co/400x400/orange/white/png",
 };
 
