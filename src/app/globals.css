@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --accent: #1d6fa5;
+  --avatar: #90ee90;
+  --dot: #5bbcec;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-avatar: var(--avatar);
+  --color-dot: var(--dot);
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.floating-dot {
+  animation: float-around var(--duration) ease-in-out infinite;
+}
+
+@keyframes float-around {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(var(--dx), calc(var(--dy) * 0.4));
+  }
+  50% {
+    transform: translate(calc(var(--dx) * 0.3), var(--dy));
+  }
+  75% {
+    transform: translate(calc(var(--dx) * -0.6), calc(var(--dy) * 0.5));
+  }
+}
+
+/* 동작 줄이기 설정이 켜져 있으면 점을 멈춥니다. */
+@media (prefers-reduced-motion: reduce) {
+  .floating-dot {
+    animation: none;
+  }
+}
