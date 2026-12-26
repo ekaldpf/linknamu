@@ -1,7 +1,7 @@
 export type Profile = {
   name: string;
   bio: string;
-  /** public/ 기준 경로 (예: "/profile.jpg"). 없으면 이름 첫 글자를 표시합니다. */
+  /** public/ 기준 경로 (예: "/profile.jpg") 또는 next.config.ts에 허용된 외부 이미지 URL. 없으면 이름 첫 글자를 표시합니다. */
   image?: string;
 };
 
@@ -14,9 +14,9 @@ export type LinkItem = {
 
 // TODO: 아래는 모두 보여주기용 더미 값입니다. 실제 내용으로 교체하세요.
 export const profile: Profile = {
-  name: "홍길동",
-  bio: "세계 최강 라이브러리",
-  image: "/profile-placeholder.svg",
+  name: "김개발",
+  bio: "풀스택 개발자| 요즘에는 AI 개발에 관심이 많아요",
+  image: "https://placehold.co/400x400/orange/white/png",
 };
 
 export const links: LinkItem[] = [
