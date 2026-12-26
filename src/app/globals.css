@@ -2,30 +2,55 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --line: #e5e7eb;
-  --accent: #1d6fa5;
-  --avatar: #90ee90;
-  --dot: #5bbcec;
+  --background: #fff8ec;
+  --foreground: #3b2a21;
+  --muted: #75594a;
+  --card: rgb(255 255 255 / 0.42);
+  --card-hover: rgb(255 255 255 / 0.62);
+  --line: rgb(255 255 255 / 0.75);
+  --accent: #a84a24;
+  --avatar: #ffd9bd;
+  --dot: #ffc7a3;
+  --shadow-warm: 150 84 48;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
   --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-avatar: var(--avatar);
   --color-dot: var(--dot);
-  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont,
+  --shadow-glass: 0 8px 24px -10px rgb(var(--shadow-warm) / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --shadow-glass-hover: 0 12px 28px -10px rgb(var(--shadow-warm) / 0.36),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --shadow-avatar: 0 18px 36px -12px rgb(var(--shadow-warm) / 0.45),
+    0 4px 10px -4px rgb(var(--shadow-warm) / 0.25);
+  --shadow-avatar-inner: inset 0 6px 14px rgb(255 255 255 / 0.35),
+    inset 0 -10px 20px rgb(var(--shadow-warm) / 0.22);
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* iOS에서 background-attachment: fixed가 불안정해 고정 레이어로 배경을 그립니다. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background:
+    radial-gradient(70% 45% at 15% 8%, #fffdf6 0%, transparent 100%),
+    radial-gradient(80% 50% at 95% 60%, #ffcfae 0%, transparent 100%),
+    linear-gradient(165deg, #fff8ec 0%, #ffeedd 48%, #ffdcc4 100%);
 }
 
 .floating-dot {
